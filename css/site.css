@@ -439,3 +439,5 @@ html.fx-rv [data-rv][data-rv-in]{opacity:1;translate:0 0;filter:blur(0)}
 .av-txt{display:flex;flex-direction:column;gap:8px;font:400 17px/1.5 Fraunces,Georgia,serif;color:#33443A}.av-txt p{margin:0}
 .av-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
 @media (max-width:600px){.av-card{padding:20px}.av-txt{font-size:16px}.av-nota{font-size:26px}}
+.hero-info{flex:0 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px;padding-bottom:6px}
+@media (max-width:900px){.hero-info{flex-basis:100%}}

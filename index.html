@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=3">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 <style>x-dc{display:none}</style>
 <script src="js/react.production.min.js"></script>
 <script src="js/react-dom.production.min.js"></script>
@@ -95,63 +95,26 @@
 
 <main>
 <!-- ================= HERO ================= -->
-<section id="inicio" style="position: relative; padding: 50px 0 40px">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-    <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-      <span class="selo"><i></i>Atendimento domiciliar em Serra Alta, Saltinho e Modelo · SC</span>
-      <h1 style="margin: 0; font: 400 clamp(50px, 6.4vw, 96px)/.96 Fraunces, Georgia, serif; letter-spacing: -.04em; font-variation-settings: 'opsz' 144; text-wrap: balance">A recuperação acontece <span class="ser">onde a vida acontece.</span></h1>
-      <p class="lead" style="font-size: 20px">Fisioterapia no conforto da sua casa para quem passou por uma cirurgia, convive com uma condição neurológica ou quer envelhecer com autonomia. A avaliação, o plano e os exercícios vão até você.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <span class="chip">Pós-operatório</span><span class="chip">Neurologia</span><span class="chip">Idosos</span><span class="chip">Recuperação funcional</span>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <a class="btn" href="https://wa.me/5549988126694?text=Oi%2C%20Fernanda!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20casa.">Agendar avaliação em casa <svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-        <a class="gh" href="#casa">Como funciona</a>
-      </div>
-    </div>
-    <div style="flex: 1 1 440px; min-width: 0; position: relative">
-      <div class="gon" id="fs-gon" sc-camel-on-pointer-down="{{ gonDown }}" aria-label="Goniômetro interativo: arraste o pé para dobrar o joelho" role="group">
-        <div style="padding: 24px 26px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; pointer-events: none">
-          <div style="display: flex; flex-direction: column; gap: 6px">
-            <span class="mono" style="color: #5C6B62">flexão de joelho</span>
-            <span style="font: 400 76px/.9 Fraunces, serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums">{{ angTxt }}<span class="ser" style="font-size: 46px">°</span></span>
-          </div>
-          <span class="{{ stCls }}" style="padding: 8px 14px; border-radius: 999px; font-size: 13px; background: {{ stBg }}; color: {{ stFg }}">{{ stTxt }}</span>
-        </div>
-        <svg id="fs-gon-svg" sc-camel-view-box="0 60 400 250" style="display: block; width: 100%; height: auto; aspect-ratio: 400 / 250; margin: 8px 0" aria-hidden="true">
-          <sc-for list="{{ ticks }}" as="k" hint-placeholder-count="10">
-            <line x1="{{ k.x1 }}" y1="{{ k.y1 }}" x2="{{ k.x2 }}" y2="{{ k.y2 }}" stroke="{{ k.c }}" stroke-width="2" stroke-linecap="round"></line>
-          </sc-for>
-          <path d="{{ arcD }}" fill="rgba(184,100,62,.14)" stroke="#B8643E" stroke-width="2"></path>
-          <line x1="200" y1="140" x2="{{ gx }}" y2="{{ gy }}" stroke="#2E4A3B" stroke-width="2" stroke-dasharray="4 7" opacity=".45"></line>
-          <text x="{{ glx }}" y="{{ gly }}" fill="#2E4A3B" style="font: 500 11px 'Geist Mono', monospace" opacity=".7">meta 120°</text>
-          <g transform="{{ shinTf }}">
-            <path d="M0 -17 C34 -15 92 -12 132 -9 C137 -18 140 -29 141 -39 C141 -50 158 -51 158 -41 C158 -30 154 -18 156 -6 C158 6 152 16 142 14 C137 13 135 11 133 9 C104 12 74 23 44 23 C24 23 10 20 0 17 Z" fill="#EBC8A6" stroke="#C98F68" stroke-width="1.5" stroke-linejoin="round"></path>
-            <path d="M44 21 C70 19 100 12 128 9" fill="none" stroke="#C98F68" stroke-width="1.2" opacity=".45"></path>
-            <path d="M143 -42 C147 -44 152 -44 156 -42" stroke="#C98F68" stroke-width="1.2" stroke-linecap="round" opacity=".6"></path>
-          </g>
-          <g transform="translate(200 140) rotate({{ thDeg }})">
-            <path d="M0 -18 C-34 -23 -64 -31 -104 -29 L-150 -28 L-150 27 L-104 26 C-64 25 -28 22 0 18 Z" fill="#EBC8A6" stroke="#C98F68" stroke-width="1.5"></path>
-            <path d="M-112 -31 L-215 -31 L-215 31 L-112 29 C-108 10 -108 -12 -112 -31 Z" fill="#2E4A3B"></path>
-            <path d="M-112 -31 C-108 -12 -108 10 -112 29" fill="none" stroke="#1E2B24" stroke-width="2"></path>
-            <path d="M-96 -24 C-66 -27 -36 -22 -14 -18" fill="none" stroke="#C98F68" stroke-width="1.2" opacity=".45"></path>
-          </g>
-          <circle cx="200" cy="140" r="18.5" fill="#EBC8A6"></circle>
-          <ellipse cx="{{ patX }}" cy="{{ patY }}" rx="8.5" ry="6.5" transform="{{ patTf }}" fill="#F3D9BF" stroke="#C98F68" stroke-width="1.2" stroke-opacity=".7"></ellipse>
-          <circle cx="200" cy="140" r="5" fill="none" stroke="#B8643E" stroke-width="2.5"></circle>
-          <circle cx="200" cy="140" r="1.8" fill="#B8643E"></circle>
-          <circle class="{{ peCls }}" cx="{{ fx }}" cy="{{ fy }}" r="14" fill="#E8C872" opacity=".55"></circle>
-          <circle cx="{{ fx }}" cy="{{ fy }}" r="8" fill="#E8C872" stroke="#1E2B24" stroke-width="2"></circle>
-        </svg>
-        <div style="padding: 0 26px 24px; display: flex; flex-direction: column; gap: 10px; pointer-events: none">
-          <div style="display: flex; justify-content: space-between" class="mono"><span style="color: #5C6B62">1ª visita · 30°</span><span style="color: #9A4E2C">alta · 120°</span></div>
-          <div style="height: 8px; border-radius: 6px; background: #EAE3D5; overflow: hidden"><div style="height: 100%; width: {{ pct }}; border-radius: 6px; background: #2E4A3B; transition: width .15s"></div></div>
-          <span class="mono" style="color: #5C6B62; text-align: center">arraste o pé amarelo · simulação ilustrativa</span>
+<section id="inicio" style="position: relative; padding: 64px 0 56px">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 36px">
+    <span class="selo" style="align-self: flex-start"><i></i>Atendimento domiciliar em Serra Alta, Saltinho e Modelo · SC</span>
+    <h1 style="margin: 0; max-width: 1040px; font: 400 clamp(52px, 7.4vw, 112px)/.95 Fraunces, Georgia, serif; letter-spacing: -.04em; font-variation-settings: 'opsz' 144; text-wrap: balance">A recuperação acontece <span class="ser">onde a vida acontece.</span></h1>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 56px">
+      <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <p class="lead" style="font-size: 20px">Fisioterapia no conforto da sua casa para quem passou por uma cirurgia, convive com uma condição neurológica ou quer envelhecer com autonomia. A avaliação, o plano e os exercícios vão até você.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="btn" href="https://wa.me/5549988126694?text=Oi%2C%20Fernanda!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20casa.">Agendar avaliação em casa <svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          <a class="gh" href="#casa">Como funciona</a>
         </div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px">
-      <span class="flut" style="position: relative"><svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2E4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Avaliação em casa</span>
-      <span class="flut" style="position: relative; animation-delay: 1.4s"><svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="#B8643E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Metas a cada semana</span>
+      <div class="hero-info">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="chip">Pós-operatório</span><span class="chip">Neurologia</span><span class="chip">Idosos</span><span class="chip">Recuperação funcional</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <span class="flut" style="position: relative"><svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2E4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Avaliação em casa</span>
+          <span class="flut" style="position: relative; animation-delay: 1.4s"><svg class="ico" sc-camel-view-box="0 0 24 24" fill="none" stroke="#B8643E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Metas a cada semana</span>
+        </div>
       </div>
     </div>
   </div>
@@ -745,7 +708,7 @@ var SPOTS = [
   { k: 'ombro', label: 'Ombro', x: 34, y: 24, tag: 'pós-operatório e ortopedia', title: 'Ombro', conds: ['Pós-cirurgia de manguito', 'Fratura de úmero', 'Ombro rígido', 'Dor ao levantar o braço'], how: 'Recuperação da amplitude respeitando a fase da cicatrização, fortalecimento progressivo e volta aos gestos do dia a dia, como pentear o cabelo e alcançar o armário.' },
   { k: 'coluna', label: 'Coluna', x: 50, y: 38, tag: 'ortopedia', title: 'Coluna', conds: ['Dor lombar', 'Pós-operatório de coluna', 'Postura no leito', 'Rigidez'], how: 'Alívio da dor, mobilidade e fortalecimento do tronco, com orientação de postura para deitar, sentar e levantar sem sobrecarga.' },
   { k: 'quadril', label: 'Quadril', x: 60, y: 54, tag: 'pós-operatório', title: 'Quadril', conds: ['Prótese de quadril', 'Fratura de fêmur', 'Artrose', 'Fraqueza para levantar'], how: 'Seguindo as precauções do cirurgião, treino de transferências, marcha com dispositivo e fortalecimento até a independência.' },
-  { k: 'joelho', label: 'Joelho', x: 40, y: 76, tag: 'pós-operatório', title: 'Joelho', conds: ['Prótese de joelho', 'Reconstrução de ligamento', 'Artrose', 'Joelho que não dobra'], how: 'Ganho de flexão e extensão, controle do inchaço e da dor, fortalecimento e treino de escada. É o que o goniômetro lá no topo mostra.' },
+  { k: 'joelho', label: 'Joelho', x: 40, y: 76, tag: 'pós-operatório', title: 'Joelho', conds: ['Prótese de joelho', 'Reconstrução de ligamento', 'Artrose', 'Joelho que não dobra'], how: 'Ganho de flexão e extensão, controle do inchaço e da dor, fortalecimento e treino de escada.' },
   { k: 'pe', label: 'Tornozelo e pé', x: 61, y: 94, tag: 'ortopedia', title: 'Tornozelo e pé', conds: ['Fraturas', 'Entorses', 'Pós-imobilização', 'Instabilidade'], how: 'Mobilidade depois da bota ou do gesso, propriocepção e equilíbrio para voltar a pisar com confiança.' }
 ];
 var INTEIRO = { k: 'inteiro', tag: 'idosos', title: 'Corpo inteiro', conds: ['Fraqueza e perda de massa muscular', 'Quedas recentes', 'Acamados', 'Pouca mobilidade'], how: 'Fortalecimento, equilíbrio e prevenção de quedas, mobilização de quem passa muito tempo na cama e orientação para cuidadores e família.' };
